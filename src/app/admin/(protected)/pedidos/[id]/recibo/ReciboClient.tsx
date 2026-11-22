@@ -171,7 +171,10 @@ export default function ReciboClient({ order, payments }: { order: Order; paymen
             <span className={`inline-block mt-1 text-xs font-semibold px-2.5 py-0.5 rounded-full ${STATUS_STYLES[order.status] ?? "bg-gray-100 text-gray-600"}`}>
               {STATUS_LABELS[order.status] ?? order.status}
             </span>
-            <p className="text-xs text-gray-400 mt-1.5">
+            {order.order_code && (
+              <p className="text-lg font-bold tracking-widest text-gray-700 mt-1">{order.order_code}</p>
+            )}
+            <p className="text-xs text-gray-400 mt-1">
               Pedido: {new Date(order.created_at).toLocaleDateString("es-MX", { day: "2-digit", month: "long", year: "numeric" })}
             </p>
             {order.delivery_date && (

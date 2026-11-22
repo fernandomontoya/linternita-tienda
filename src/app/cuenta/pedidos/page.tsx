@@ -56,7 +56,7 @@ export default async function MisPedidosPage() {
                       <Package size={15} className="text-[#C9A84C]" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-[#2C1810]">Pedido #{order.order_number}</p>
+                      <p className="text-sm font-bold text-[#2C1810] tracking-widest">{order.order_code ?? `#${order.order_number}`}</p>
                       <p className="text-xs text-[#2C1810]/40">
                         {new Date(order.created_at).toLocaleDateString("es-MX", { day: "2-digit", month: "long", year: "numeric" })}
                       </p>

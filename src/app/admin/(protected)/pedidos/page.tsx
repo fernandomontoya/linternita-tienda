@@ -50,7 +50,7 @@ export default async function AdminPedidosPage() {
               {orders?.map((order) => (
                 <tr key={order.id} className="hover:bg-gray-50/50 transition-colors group">
                   <td className="px-5 py-3">
-                    <span className="text-sm font-bold text-[#C9A84C]">#{order.order_number}</span>
+                    <span className="text-sm font-bold text-[#C9A84C] tracking-widest">{order.order_code ?? `#${order.order_number}`}</span>
                   </td>
                   <td className="px-4 py-3">
                     <p className="text-sm font-medium text-gray-900">{order.customer_name}</p>

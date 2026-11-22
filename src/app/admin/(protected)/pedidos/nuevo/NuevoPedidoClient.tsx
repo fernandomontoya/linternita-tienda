@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { generateOrderCode } from "@/lib/orderCode";
 import { Plus, Trash2, ArrowLeft, Loader2, Package } from "lucide-react";
 import Link from "next/link";
 
@@ -156,6 +157,7 @@ export default function NuevoPedidoClient({ products }: { products: CatalogProdu
         status: "pendiente",
         source: "manual",
         user_id: null,
+        order_code: generateOrderCode(),
       })
       .select("id, order_number")
       .single();

@@ -56,7 +56,8 @@ export default async function AdminPedidoDetallePage({ params }: { params: Promi
         </Link>
         <div className="flex-1">
           <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="text-xl font-bold text-gray-900">Pedido #{order.order_number}</h1>
+            <h1 className="text-xl font-bold text-gray-900 tracking-widest">{order.order_code ?? `#${order.order_number}`}</h1>
+            <span className="text-xs text-gray-300">#{order.order_number}</span>
             <OrderStatusBadge status={order.status} orderId={order.id} />
             {order.source === "manual" && (
               <span className="text-[10px] bg-purple-100 text-purple-600 font-semibold px-2 py-0.5 rounded-full uppercase tracking-wide">Manual</span>

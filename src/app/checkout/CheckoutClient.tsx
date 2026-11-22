@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import { createClient } from "@/lib/supabase/client";
+import { generateOrderCode } from "@/lib/orderCode";
 import Link from "next/link";
 import { ShoppingBag, ArrowLeft, AlertCircle, Loader2 } from "lucide-react";
 
@@ -110,8 +111,9 @@ export default function CheckoutClient({ userEmail, defaultValues }: { userEmail
         total,
         payment_method: paymentMethod,
         status: "pendiente",
+        order_code: generateOrderCode(),
       })
-      .select("id, order_number")
+      .select("id, order_number, order_code")
       .single();
 
     setSubmitting(false);

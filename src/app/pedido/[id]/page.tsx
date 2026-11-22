@@ -40,7 +40,7 @@ export default async function PedidoConfirmacionPage({
       </div>
 
       <h1 className="text-2xl font-bold text-[#2C1810] mb-2">¡Pedido recibido!</h1>
-      <p className="text-[#2C1810]/60 mb-1">Pedido <span className="font-semibold text-[#2C1810]">#{order.order_number}</span></p>
+      <p className="text-[#2C1810]/60 mb-1">Pedido <span className="font-semibold text-[#2C1810] tracking-widest">{order.order_code ?? `#${order.order_number}`}</span></p>
       <p className="text-sm text-[#2C1810]/50 mb-8">
         {metodo === "whatsapp"
           ? "Te abrimos WhatsApp para coordinar tu pago y envío."
@@ -93,7 +93,7 @@ export default async function PedidoConfirmacionPage({
       <div className="flex flex-col gap-3">
         {metodo === "whatsapp" && (
           <a
-            href={`https://wa.me/5215563442525?text=Hola!%20Quiero%20seguimiento%20de%20mi%20pedido%20%23${order.order_number}`}
+            href={`https://wa.me/5215563442525?text=Hola!%20Quiero%20seguimiento%20de%20mi%20pedido%20${order.order_code ?? `%23${order.order_number}`}`}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full py-3.5 rounded-xl border-2 border-[#25D366] text-[#25D366] font-semibold flex items-center justify-center gap-2 hover:bg-[#25D366] hover:text-white transition-colors"

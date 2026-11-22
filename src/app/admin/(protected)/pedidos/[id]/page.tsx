@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import OrderStatusBadge from "@/components/admin/OrderStatusBadge";
 import PagosSection, { Payment } from "@/components/admin/PagosSection";
 import DeliveryDateEditor from "@/components/admin/DeliveryDateEditor";
+import DeleteOrderButton from "@/components/admin/DeleteOrderButton";
 
 export default async function AdminPedidoDetallePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -70,6 +71,7 @@ export default async function AdminPedidoDetallePage({ params }: { params: Promi
           className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-[#C9A84C] border border-gray-200 hover:border-[#C9A84C] px-3 py-2 rounded-xl transition-colors">
           <Printer size={13} /> Recibo
         </Link>
+        <DeleteOrderButton orderId={order.id} orderNumber={order.order_number} />
       </div>
 
       {/* Productos */}

@@ -89,7 +89,7 @@ export default async function AdminPedidosPage() {
                     </td>
                     <td className="px-4 py-3">
                       <Link href={`/admin/pedidos/${order.id}`}
-                        className="text-xs text-[#C9A84C] hover:underline opacity-0 group-hover:opacity-100 transition-opacity">
+                        className="text-xs text-[#C9A84C] hover:underline sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                         Ver
                       </Link>
                     </td>

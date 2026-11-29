@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 
 const STATUSES = [
-  { value: "pendiente",  label: "Pendiente",   color: "bg-yellow-50 text-yellow-600" },
+  { value: "pendiente",  label: "Pedido recibido", color: "bg-yellow-50 text-yellow-600" },
   { value: "pagado",     label: "Pagado",      color: "bg-blue-50 text-blue-600" },
   { value: "en_proceso", label: "En proceso",  color: "bg-purple-50 text-purple-600" },
   { value: "listo",      label: "Listo",       color: "bg-teal-50 text-teal-600" },

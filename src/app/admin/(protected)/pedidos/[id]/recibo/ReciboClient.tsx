@@ -48,7 +48,7 @@ interface Payment {
 }
 
 const STATUS_LABELS: Record<string, string> = {
-  pendiente:  "Pendiente",
+  pendiente:  "Pedido recibido",
   pagado:     "Pagado",
   en_proceso: "En proceso",
   listo:      "Listo",

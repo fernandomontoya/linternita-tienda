@@ -19,7 +19,7 @@ export default async function MisPedidosPage() {
     new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", minimumFractionDigits: 0 }).format(p);
 
   const statusLabel: Record<string, { label: string; color: string }> = {
-    pendiente:  { label: "Pendiente",   color: "bg-yellow-50 text-yellow-600" },
+    pendiente:  { label: "Pedido recibido", color: "bg-yellow-50 text-yellow-600" },
     pagado:     { label: "Pagado",      color: "bg-blue-50 text-blue-600" },
     en_proceso: { label: "En proceso",  color: "bg-purple-50 text-purple-600" },
     enviado:    { label: "Enviado",     color: "bg-indigo-50 text-indigo-600" },

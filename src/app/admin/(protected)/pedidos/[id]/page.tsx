@@ -6,6 +6,7 @@ import OrderStatusBadge from "@/components/admin/OrderStatusBadge";
 import PagosSection, { Payment } from "@/components/admin/PagosSection";
 import DeliveryDateEditor from "@/components/admin/DeliveryDateEditor";
 import DeleteOrderButton from "@/components/admin/DeleteOrderButton";
+import CustomerEditor from "@/components/admin/CustomerEditor";
 
 export default async function AdminPedidoDetallePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -41,12 +42,6 @@ export default async function AdminPedidoDetallePage({ params }: { params: Promi
       phrase?: string;
     };
   }[];
-
-  const methodLabel: Record<string, string> = {
-    mercadopago: "💳 MercadoPago",
-    whatsapp: "💬 WhatsApp",
-    pendiente: "—",
-  };
 
   return (
     <div className="max-w-2xl space-y-6">
@@ -113,44 +108,17 @@ export default async function AdminPedidoDetallePage({ params }: { params: Promi
       <PagosSection orderId={order.id} orderTotal={Number(order.total)} initialPayments={payments} />
 
       {/* Cliente */}
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
-        <p className="text-sm font-semibold text-gray-900 mb-4">Datos del cliente</p>
-        <div className="grid grid-cols-2 gap-3 text-sm">
-          <div>
-            <p className="text-xs text-gray-400 mb-0.5">Nombre</p>
-            <p className="font-medium text-gray-800">{order.customer_name}</p>
-          </div>
-          <div>
-            <p className="text-xs text-gray-400 mb-0.5">Método de pago</p>
-            <p className="font-medium text-gray-800">{methodLabel[order.payment_method] ?? order.payment_method}</p>
-          </div>
-          {order.customer_email && (
-            <div>
-              <p className="text-xs text-gray-400 mb-0.5">Correo</p>
-              <a href={`mailto:${order.customer_email}`} className="font-medium text-[#C9A84C] hover:underline">{order.customer_email}</a>
-            </div>
-          )}
-          {order.customer_phone && (
-            <div>
-              <p className="text-xs text-gray-400 mb-0.5">Teléfono</p>
-              <a href={`https://wa.me/52${order.customer_phone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer"
-                className="font-medium text-[#C9A84C] hover:underline">{order.customer_phone}</a>
-            </div>
-          )}
-          {order.customer_address && (
-            <div className="col-span-2">
-              <p className="text-xs text-gray-400 mb-0.5">Dirección de envío</p>
-              <p className="font-medium text-gray-800">{order.customer_address}</p>
-            </div>
-          )}
-          {order.notes && (
-            <div className="col-span-2">
-              <p className="text-xs text-gray-400 mb-0.5">Notas internas</p>
-              <p className="text-gray-600 text-sm">{order.notes}</p>
-            </div>
-          )}
-        </div>
-      </div>
+      <CustomerEditor
+        orderId={order.id}
+        data={{
+          customer_name: order.customer_name,
+          customer_email: order.customer_email ?? null,
+          customer_phone: order.customer_phone ?? null,
+          customer_address: order.customer_address ?? null,
+          notes: order.notes ?? null,
+          payment_method: order.payment_method,
+        }}
+      />
 
       {/* WhatsApp */}
       {order.customer_phone && (

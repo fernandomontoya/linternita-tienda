@@ -68,6 +68,7 @@ export async function getAromas(): Promise<DbAroma[]> {
   const { data } = await supabase
     .from("aromas")
     .select("id, label, sort_order")
+    .eq("active", true)
     .order("sort_order")
     .order("label");
   return (data ?? []) as DbAroma[];

@@ -8,6 +8,7 @@ interface Aroma {
   id: string;
   label: string;
   sort_order: number;
+  active: boolean;
 }
 
 function slugify(text: string) {
@@ -24,6 +25,7 @@ export default function AromasClient({ initialAromas }: { initialAromas: Aroma[]
   const [newLabel, setNewLabel] = useState("");
   const [adding, setAdding] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
   const [error, setError] = useState("");
 
   const handleAdd = async (e: React.FormEvent) => {
@@ -51,6 +53,16 @@ export default function AromasClient({ initialAromas }: { initialAromas: Aroma[]
       setNewLabel("");
     }
     setAdding(false);
+  };
+
+  const handleToggle = async (aroma: Aroma) => {
+    setTogglingId(aroma.id);
+    const supabase = createClient();
+    const { error: err } = await supabase.from("aromas").update({ active: !aroma.active }).eq("id", aroma.id);
+    if (!err) {
+      setAromas((prev) => prev.map((a) => a.id === aroma.id ? { ...a, active: !aroma.active } : a));
+    }
+    setTogglingId(null);
   };
 
   const handleDelete = async (aroma: Aroma) => {
@@ -86,12 +98,30 @@ export default function AromasClient({ initialAromas }: { initialAromas: Aroma[]
         ) : (
           <ul className="divide-y divide-gray-100">
             {aromas.map((aroma) => (
-              <li key={aroma.id} className="flex items-center gap-3 px-5 py-3.5 hover:bg-gray-50 transition-colors group">
+              <li key={aroma.id} className={`flex items-center gap-3 px-5 py-3.5 hover:bg-gray-50 transition-colors group ${!aroma.active ? "opacity-50" : ""}`}>
                 <GripVertical size={16} className="text-gray-300 shrink-0" />
                 <div className="flex-1 min-w-0">
-                  <p className="font-medium text-gray-800 text-sm">{aroma.label}</p>
+                  <div className="flex items-center gap-2">
+                    <p className="font-medium text-gray-800 text-sm">{aroma.label}</p>
+                    {!aroma.active && (
+                      <span className="text-[10px] bg-gray-100 text-gray-400 font-semibold px-1.5 py-0.5 rounded-full uppercase tracking-wide">Inactivo</span>
+                    )}
+                  </div>
                   <p className="text-xs text-gray-400 font-mono">{aroma.id}</p>
                 </div>
+                {/* Toggle activo/inactivo */}
+                <button
+                  onClick={() => handleToggle(aroma)}
+                  disabled={togglingId === aroma.id}
+                  title={aroma.active ? "Desactivar (no aparecerá en el catálogo)" : "Activar"}
+                  className="relative flex-shrink-0 w-9 h-5 rounded-full transition-colors disabled:opacity-40 focus:outline-none"
+                  style={{ backgroundColor: aroma.active ? "#C9A84C" : "#D1D5DB" }}
+                >
+                  {togglingId === aroma.id
+                    ? <Loader2 size={12} className="animate-spin text-white absolute inset-0 m-auto" />
+                    : <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${aroma.active ? "translate-x-4" : "translate-x-0.5"}`} />
+                  }
+                </button>
                 <button
                   onClick={() => handleDelete(aroma)}
                   disabled={deletingId === aroma.id}

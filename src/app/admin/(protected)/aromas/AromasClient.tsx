@@ -113,13 +113,12 @@ export default function AromasClient({ initialAromas }: { initialAromas: Aroma[]
                 <button
                   onClick={() => handleToggle(aroma)}
                   disabled={togglingId === aroma.id}
-                  title={aroma.active ? "Desactivar (no aparecerá en el catálogo)" : "Activar"}
-                  className="relative flex-shrink-0 w-9 h-5 rounded-full transition-colors disabled:opacity-40 focus:outline-none"
-                  style={{ backgroundColor: aroma.active ? "#C9A84C" : "#D1D5DB" }}
+                  title={aroma.active ? "Desactivar" : "Activar"}
+                  className={`relative flex-shrink-0 inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-none disabled:opacity-50 ${aroma.active ? "bg-[#C9A84C]" : "bg-gray-200"}`}
                 >
                   {togglingId === aroma.id
-                    ? <Loader2 size={12} className="animate-spin text-white absolute inset-0 m-auto" />
-                    : <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${aroma.active ? "translate-x-4" : "translate-x-0.5"}`} />
+                    ? <Loader2 size={12} className="animate-spin text-white mx-auto" />
+                    : <span className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform duration-200 ${aroma.active ? "translate-x-6" : "translate-x-1"}`} />
                   }
                 </button>
                 <button
